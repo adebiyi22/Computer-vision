@@ -59,9 +59,11 @@ from lucas_kanade_tracking import track_points
 from planar_sfm import compute_planar_reconstruction, visualize_reconstruction
 from assignment7_tab import render as render_assignment7
 
-st.set_page_config(page_title="CSc 8830 - Computer Vision", layout="wide")
-st.title("CSc 8830: Computer Vision")
-st.caption("Combined demo for Modules 2, 3, 4, 6 and Assignment 7")
+st.set_page_config(page_title="CSc 8830 - Computer Vision", page_icon="🧠", layout="wide")
+import theme_ui
+theme_ui.apply_style()
+theme_ui.sidebar()
+theme_ui.header()
 
 tab2, tab3, tab4, tab6, tab7 = st.tabs([
     "Module 2 — Calibration & Measurement",
