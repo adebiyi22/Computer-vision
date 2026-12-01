@@ -83,25 +83,29 @@ def click_points(image, window_name):
     return list(_clicked)
 
 
-def reconstruct_planar_boundary(image_paths, calib_path=None):
-    images = [cv2.imread(p) for p in image_paths]
-    if any(img is None for img in images):
-        raise FileNotFoundError("Could not read one or more input images.")
+def compute_planar_reconstruction(all_points, calib_path=None):
+    """
+    Pure math core (no GUI, no file I/O): given the boundary points already
+    clicked/collected on each of N viewpoint images (a list of Nx2 arrays,
+    same physical point order in every image), computes the homography of
+    each view relative to view 1, warps every view's points into view 1's
+    frame, and averages them into a single refined boundary estimate.
 
-    all_points = []
-    for i, img in enumerate(images):
-        print(f"Click boundary points on image {i+1}/{len(images)} "
-              f"(same order each time), then press 'n'.")
-        pts = click_points(img, f"Image {i+1}")
+    This is shared by both the CLI tool (reconstruct_planar_boundary below,
+    which collects points via an OpenCV click window) and any other point
+    source - e.g. a web UI - so the actual reconstruction math is defined
+    in exactly one place.
+    """
+    all_points = [np.array(p, dtype=np.float64) for p in all_points]
+    for i, pts in enumerate(all_points):
         if len(pts) < 4:
             raise RuntimeError(f"Need at least 4 points on image {i+1}; got {len(pts)}.")
-        all_points.append(np.array(pts, dtype=np.float64))
 
     ref_points = all_points[0]
     homographies = [np.eye(3)]
     warped_points = [ref_points]
 
-    for i in range(1, len(images)):
+    for i in range(1, len(all_points)):
         H, mask = cv2.findHomography(all_points[i], ref_points, method=cv2.RANSAC)
         if H is None:
             raise RuntimeError(f"Could not compute homography for image {i+1}.")
@@ -132,12 +136,31 @@ def reconstruct_planar_boundary(image_paths, calib_path=None):
             camera_poses.append({"R": Rs[0], "t": Ts[0].ravel()})
 
     return {
-        "images": images,
         "clicked_points": all_points,
         "homographies": homographies,
         "reconstructed_boundary": reconstructed,
         "camera_poses": camera_poses,
     }
+
+
+def reconstruct_planar_boundary(image_paths, calib_path=None):
+    """CLI entry point: reads images from disk, collects boundary points via
+    an interactive OpenCV click window, then calls the pure math function
+    above. See compute_planar_reconstruction() for the actual algorithm."""
+    images = [cv2.imread(p) for p in image_paths]
+    if any(img is None for img in images):
+        raise FileNotFoundError("Could not read one or more input images.")
+
+    all_points = []
+    for i, img in enumerate(images):
+        print(f"Click boundary points on image {i+1}/{len(images)} "
+              f"(same order each time), then press 'n'.")
+        pts = click_points(img, f"Image {i+1}")
+        all_points.append(pts)
+
+    result = compute_planar_reconstruction(all_points, calib_path=calib_path)
+    result["images"] = images
+    return result
 
 
 def visualize_reconstruction(reference_image, reconstructed_points, out_path):
