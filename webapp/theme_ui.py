@@ -9,7 +9,7 @@ MODULES = [
     ("Module 3", "Image blurring", "Spatial convolution vs. Fourier-domain multiplication, compared side by side."),
     ("Module 4", "Human segmentation", "Classical (non-ML) boundary extraction for RGB and thermal images."),
     ("Module 6", "Motion & SfM", "Dense optical flow, Lucas-Kanade tracking and planar structure from motion."),
-    ("Assignment 7", "Stereo & room size", "Calibrated-stereo object size, uncalibrated-stereo theory, room dimensions."),
+    ("Assignment 7", "Stereo & room size", "Object size from calibrated stereo, and room dimensions from stereo video."),
 ]
 
 CSS = """

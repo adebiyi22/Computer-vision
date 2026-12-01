@@ -52,8 +52,8 @@ def _report(shape, P):
 
 
 def render():
-    st.header("Assignment 7 — Stereo size estimation & room dimensions")
-    p1, p2, p3 = st.tabs(["1. Calibrated stereo: object size", "2. Uncalibrated stereo (theory)", "3. Room dimensions"])
+    st.header("Assignment 7 — Calibrated-stereo size estimation & room dimensions")
+    p1, p3 = st.tabs(["1. Calibrated stereo: object size", "2. Room dimensions"])
 
     # ------------------------------------------------------------------ Part 1
     with p1:
@@ -111,29 +111,6 @@ def render():
                     Zm = depth_from_disparity(d, f, B)
                     z = np.nan_to_num(Zm, nan=0.0); zn = np.clip(z / max(np.nanpercentile(z[z > 0], 95), 1), 0, 1) if (z > 0).any() else z
                     st.image((cv2.applyColorMap((zn * 255).astype(np.uint8), cv2.COLORMAP_JET))[:, :, ::-1], caption="Depth (blue near → red far)")
-
-    # ------------------------------------------------------------------ Part 2
-    with p2:
-        st.markdown("""
-**The Part-2 derivation is submitted as a HANDWRITTEN scan (typed versions are not accepted).**
-Outline of what it derives (see `uncalibrated_derivation_guide.md` in the repo):
-
-1. Epipolar constraint `x'ᵀ F x = 0`, one row per match → normalized 8-point algorithm → `F`.
-2. Epipole `e'` (`Fᵀe' = 0`), canonical cameras `P = [I | 0]`, `P' = [[e']ₓ F | e']` → *projective* reconstruction.
-3. Projective ambiguity: distances are **not** preserved by an unknown 4×4 `H`.
-4. Metric upgrade by self-calibration (square pixels, zero skew, principal point at centre):
-   `E = KᵀFK` must have two equal singular values → solves `f`.
-5. `E = U diag(1,1,0) Vᵀ` → `R, t`; triangulate → metric structure **up to one scale**.
-6. One reference length in the scene fixes the scale → size of the unknown object.
-""")
-        if st.button("Run numeric cross-check of this derivation"):
-            from uncalibrated_check import demo
-            import io, contextlib
-            for noise in (0.0, 0.1):
-                buf = io.StringIO()
-                with contextlib.redirect_stdout(buf):
-                    demo(noise, 1)
-                st.code(f"pixel noise = {noise}\n" + buf.getvalue())
 
     # ------------------------------------------------------------------ Part 3
     with p3:
