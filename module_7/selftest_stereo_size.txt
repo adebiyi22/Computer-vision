@@ -1,0 +1,10 @@
+rectangle Z= 1000 mm tilt= 0deg  bias= +0.239 mm  std= 0.581 mm  RMS error= 0.31 %
+rectangle Z= 1000 mm tilt=25deg  bias= +0.094 mm  std= 1.760 mm  RMS error= 0.88 %
+rectangle Z= 2000 mm tilt=25deg  bias= +3.178 mm  std= 7.351 mm  RMS error= 4.00 %
+circle    Z= 1000 mm tilt= 0deg  bias= +0.077 mm  std= 0.315 mm  RMS error= 0.22 %
+circle    Z= 1000 mm tilt=25deg  bias= +0.126 mm  std= 1.015 mm  RMS error= 0.68 %
+circle    Z= 2000 mm tilt=25deg  bias= +1.970 mm  std= 4.240 mm  RMS error= 3.12 %
+pentagon  Z= 1000 mm tilt= 0deg  bias= +0.230 mm  std= 0.753 mm  RMS error= 0.67 %
+pentagon  Z= 1000 mm tilt=25deg  bias= +0.174 mm  std= 2.429 mm  RMS error= 2.07 %
+pentagon  Z= 2000 mm tilt=25deg  bias= +3.284 mm  std= 9.976 mm  RMS error= 8.94 %
+noise-free rectangle recovered exactly: width=200.000000000 height=120.000000000

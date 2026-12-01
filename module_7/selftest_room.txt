@@ -1,0 +1,7 @@
+view   0 deg: {'width': 4491.9, 'width_std': 1.1, 'height': 2483.3, 'height_std': 0.4, 'depth_to_back_wall': 3989.1, 'depth_to_back_wall_std': 0.2}
+view 180 deg: {'height': 2494.0, 'height_std': 0.2, 'depth_to_back_wall': 3498.8, 'depth_to_back_wall_std': 0.0}
+
+            true    estimated   error
+width        4500     4491.9    -0.18 %
+height       2500     2488.7    -0.45 %
+length       7500     7487.8    -0.16 %
