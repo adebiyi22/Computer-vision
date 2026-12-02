@@ -8,7 +8,7 @@ colorlinks: true
 ---
 
 **GitHub repository:** <https://github.com/adebiyi22/Computer-vision>  
-**Public web interface:** <https://computer-vision-rbnhijwh7t6gr9xrju8ny4.streamlit.app/> (tab "Assignment 7")  
+**Public web interface:** <https://computer-vision-m9cyn9vwcajzmakxwrwwmx.streamlit.app/> (tab "Assignment 7")  
 **Demo video:** [insert link]  **Handwritten Part-2 derivation:** attached scanned pages.
 
 # 1. Part 1 — Object size with calibrated stereo
